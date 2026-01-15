@@ -1,0 +1,38 @@
+{
+	"schemaVersion": 1,
+	"id": "im-afk",
+	"version": "${version}",
+	"name": "I'm AFK",
+	"description": "Automatically messages your friends that you are AFK if you get a message from them.",
+	"authors": [
+		"downloadableduck"
+	],
+	"contact": {
+		"homepage": "https://fabricmc.net/",
+		"sources": "https://github.com/FabricMC/fabric-example-mod"
+	},
+	"license": "CC0-1.0",
+	"icon": "assets/im-afk/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"com.jeff.imafk.ImAFK"
+		],
+		"client": [
+			"com.jeff.imafk.ImAFKClient"
+		]
+	},
+	"mixins": [
+		"im-afk.mixins.json",
+		{
+			"config": "im-afk.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"depends": {
+		"fabricloader": ">=0.18.4",
+		"minecraft": "~1.21.11",
+		"java": ">=21",
+		"fabric-api": "*"
+	}
+}
