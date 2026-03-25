@@ -1,7 +1,7 @@
 package com.jeff.imafk;
 
 import net.fabricmc.api.ClientModInitializer;
-import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.message.v1.ClientReceiveMessageEvents;
 import net.minecraft.client.Minecraft;
@@ -32,20 +32,20 @@ public class ImAFKClient implements ClientModInitializer {
         });
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-            dispatcher.register(ClientCommandManager.literal("imafk").executes(context -> {
+            dispatcher.register(ClientCommands.literal("imafk").executes(context -> {
                 afk = true;
                 var client = context.getSource().getClient();
                 var player = client.player;
                 assert player != null;
-                player.displayClientMessage(Component.literal("You are now AFK."), true);
+                player.sendSystemMessage(Component.literal("You are now AFK."));
                 return 1;
             }));
         });
 
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, registryAccess) -> {
-            dispatcher.register(ClientCommandManager.literal("imnotafk").executes(context -> {
+            dispatcher.register(ClientCommands.literal("imnotafk").executes(context -> {
                 var player = context.getSource().getPlayer();
-                player.displayClientMessage(Component.literal("You are no longer AFK."), true);
+                player.sendSystemMessage(Component.literal("You are no longer AFK."));
                 afk = false;
                 return 1;
             }));
